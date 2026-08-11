@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AR Flower Garden</title>
+  <meta name="description" content="Bloom real flowers in mid-air with your hands using AR hand tracking. Point your index finger to paint flowers.">
+  <meta name="theme-color" content="#07120c">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="AR Flower Garden">
+  <meta property="og:description" content="Bloom real flowers in mid-air with your hands using AR hand tracking.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts: Cormorant Garamond, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css?v=24">
+</head>
+<body class="forest-theme">
+
+  <!-- ============ GLOWING FOREST SPORES BACKDROP ============ -->
+  <canvas id="particle-backdrop" aria-hidden="true"></canvas>
+
+  <!-- ============ BESPOKE EDITORIAL LANDING PAGE ============ -->
+  <section id="landing" class="landing forest-landing">
+    <div class="forest-glow" aria-hidden="true"></div>
+    
+    <div class="landing-content">
+      <h1 class="landing-title forest-title">AR Flower Garden</h1>
+      <p class="forest-tagline">Bloom real flowers in mid-air with your hands</p>
+
+      <div class="landing-controls">
+        <button id="start-btn" class="start-btn forest-btn">
+          <span class="btn-text">Start camera &rarr;</span>
+          <span class="btn-glow-aura" aria-hidden="true"></span>
+          <span class="btn-ripple" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="landing-hints">
+        <span>✨ Point index finger to plant</span>
+        <span class="hint-dot">•</span>
+        <span>🍃 Open hand to collapse</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CAMERA VIEW ============ -->
+  <section id="camera-view" class="camera-view hidden">
+
+    <!-- Hidden video element for webcam feed -->
+    <video id="webcam" autoplay playsinline muted></video>
+
+    <!-- Main canvas: video feed drawn here -->
+    <canvas id="video-canvas"></canvas>
+
+    <!-- Flower overlay canvas -->
+    <canvas id="flower-canvas"></canvas>
+
+    <!-- Debug landmark canvas (toggle-able) -->
+    <canvas id="landmark-canvas" class="visible"></canvas>
+
+
+
+    <!-- ---- BOTTOM HUD (INSTRUCTIONS & CAPTURE CONTROLS) ---- -->
+    <div id="capture-controls" class="capture-controls forest-capture">
+      <div id="instructions-bar" class="instructions-bar forest-hud-pill">
+        <p id="instructions-text">Point index finger to plant · Open hand to collapse</p>
+      </div>
+      <div class="capture-tabs forest-hud-pill">
+        <button id="tab-photo" class="capture-tab active" data-capture="photo">PHOTO</button>
+        <button id="tab-video" class="capture-tab" data-capture="video">VIDEO</button>
+      </div>
+      <button id="shutter-btn" class="shutter-btn forest-shutter" aria-label="Capture">
+        <span class="shutter-inner"></span>
+      </button>
+    </div>
+
+    <!-- ---- STATUS INDICATORS ---- -->
+    <div id="status-bar" class="status-bar">
+      <div id="hand-status" class="hand-status forest-status" title="Hand detection status">
+        <span class="status-dot"></span>
+      </div>
+      <div id="recording-indicator" class="recording-indicator hidden">
+        <span class="rec-dot"></span>
+        <span id="rec-timer" class="rec-timer">00:00</span>
+      </div>
+    </div>
+
+    <!-- ---- FLASH OVERLAY ---- -->
+    <div id="flash-overlay" class="flash-overlay" aria-hidden="true"></div>
+
+    <!-- ---- FLOWER COUNTER ---- -->
+    <div id="flower-counter" class="flower-counter forest-hud-pill">
+      <span class="counter-icon">🌸</span>
+      <span id="counter-value" class="counter-value">0</span>
+    </div>
+
+    <!-- ---- LOADING OVERLAY ---- -->
+    <div id="loading-overlay" class="loading-overlay forest-loading">
+      <div class="loading-spinner forest-spinner"></div>
+      <p class="loading-text forest-loading-text">Loading hand tracking model...</p>
+    </div>
+
+    <!-- ---- ERROR OVERLAY ---- -->
+    <div id="error-overlay" class="error-overlay hidden">
+      <div class="error-card forest-error">
+        <p class="error-icon">🌿</p>
+        <h2 class="error-title">Camera Access Required</h2>
+        <p id="error-message" class="error-message">Please enable camera permission to use hand tracking.</p>
+        <button id="error-retry" class="error-retry-btn forest-retry">Try Again</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script type="module" src="js/app.js?v=24"></script>
+
+</body>
+</html>

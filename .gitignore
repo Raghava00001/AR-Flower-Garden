@@ -1,0 +1,34 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# IDE / Editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Node (if ever used)
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# Environment
+.env
+.env.*
+
+# Build artifacts
+dist/
+build/
+*.map
+
+# Logs
+*.log
+
+# Gemini / AI agent working files
+.gemini/
+.agents/
